@@ -1,0 +1,19 @@
+{
+  "name": "skillguard-monorepo",
+  "private": true,
+  "packageManager": "npm@11.6.0",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "lint": "turbo run lint"
+  },
+  "devDependencies": {
+    "turbo": "^2"
+  },
+  "optionalDependencies": {
+    "@esbuild/darwin-arm64": "^0.27.0"
+  }
+}

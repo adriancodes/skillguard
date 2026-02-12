@@ -1,0 +1,16 @@
+# SkillGuard environment variables
+# Copy this file to .envrc and fill in your values:
+#   cp .envrc.example .envrc
+#   direnv allow
+
+# Turso database credentials (used by web dashboard + drizzle-kit)
+# Get these from: https://turso.tech/app or `turso db show <name> --url`
+export TURSO_DATABASE_URL=libsql://your-database.turso.io
+export TURSO_AUTH_TOKEN=your-auth-token
+
+# Dashboard URL (used by CLI --publish to build result links)
+export SKILLGUARD_DASHBOARD_URL=http://localhost:3000
+
+# Publish API auth token (optional — leave empty for open dev access)
+# In production, set this to a strong random token
+# export SKILLGUARD_PUBLISH_TOKEN=your-secret-token

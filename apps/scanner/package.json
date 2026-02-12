@@ -1,0 +1,59 @@
+{
+  "name": "@adriancodes/skillguard",
+  "version": "1.0.0",
+  "description": "Security scanner for AI agent skills — detects prompt injection, hidden code execution, and supply chain attacks in SKILL.md files",
+  "type": "module",
+  "bin": {
+    "skillguard": "./dist/bin/skillguard.js",
+    "skillguard-install-hook": "./dist/scripts/install-hook.js"
+  },
+  "main": "./dist/src/index.js",
+  "exports": {
+    ".": {
+      "import": "./dist/src/index.js",
+      "types": "./dist/src/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "hooks",
+    "LICENSE",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/adriancodes/skillguard.git",
+    "directory": "apps/scanner"
+  },
+  "homepage": "https://github.com/adriancodes/skillguard#readme",
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build && npm test",
+    "test": "vitest run",
+    "lint": "tsc --noEmit",
+    "dev": "tsx bin/skillguard.ts"
+  },
+  "keywords": [
+    "security",
+    "ai-agent",
+    "skills",
+    "prompt-injection",
+    "scanner",
+    "claude-code",
+    "supply-chain"
+  ],
+  "author": "Adrian Liechti (https://github.com/adriancodes)",
+  "license": "AGPL-3.0-only",
+  "dependencies": {
+    "picocolors": "^1.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "tsx": "^4",
+    "typescript": "^5.7",
+    "vitest": "^3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

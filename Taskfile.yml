@@ -1,0 +1,83 @@
+version: '3'
+
+tasks:
+  # Development
+  dev:
+    desc: Run scanner CLI in dev mode
+    dir: apps/scanner
+    cmd: npx tsx bin/skillguard.ts {{.CLI_ARGS}}
+
+  # Building
+  build:
+    desc: Build all packages
+    cmd: npx turbo run build
+
+  build:scanner:
+    desc: Build scanner package
+    dir: apps/scanner
+    cmd: npx tsc
+
+  # Testing
+  test:
+    desc: Run all tests
+    cmd: npx turbo run test
+
+  test:scanner:
+    desc: Run scanner tests
+    dir: apps/scanner
+    cmd: npx vitest run
+
+  test:watch:
+    desc: Run scanner tests in watch mode
+    dir: apps/scanner
+    cmd: npx vitest
+
+  # Scanning (using the tool on real skills)
+  scan:
+    desc: "Scan a skill (e.g., task scan -- .agents/skills/find-skills)"
+    dir: apps/scanner
+    cmd: npx tsx bin/skillguard.ts scan {{.CLI_ARGS}}
+
+  scan:all:
+    desc: Scan all installed skills
+    dir: apps/scanner
+    cmd: npx tsx bin/skillguard.ts batch ../../.agents/skills/
+
+  scan:fixtures:
+    desc: Scan test fixtures
+    dir: apps/scanner
+    cmd: npx tsx bin/skillguard.ts batch test/fixtures/
+
+  # Web dashboard
+  dev:web:
+    desc: Run web dashboard in dev mode
+    dir: apps/web
+    cmd: npx next dev
+
+  build:web:
+    desc: Build web dashboard
+    dir: apps/web
+    cmd: npx next build
+
+  db:push:
+    desc: Push database schema to Turso
+    dir: apps/web
+    cmd: npx drizzle-kit push
+
+  db:studio:
+    desc: Open Drizzle Studio for database inspection
+    dir: apps/web
+    cmd: npx drizzle-kit studio
+
+  # Linting
+  lint:
+    desc: Type-check all packages
+    cmd: npx turbo run lint
+
+  # Cleaning
+  clean:
+    desc: Remove build artifacts
+    cmds:
+      - rm -rf apps/scanner/dist
+      - rm -rf apps/web/.next
+      - rm -rf node_modules/.cache

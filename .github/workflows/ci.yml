@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Test (Node ${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20, 22]
+
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4.3.0
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type check
+        run: npx tsc --noEmit
+        working-directory: apps/scanner
+
+      - name: Run tests
+        run: npx vitest run
+        working-directory: apps/scanner
+
+      - name: Build scanner
+        run: npx tsc
+        working-directory: apps/scanner
+
+      - name: Build web dashboard
+        run: npx next build
+        working-directory: apps/web
+        env:
+          TURSO_DATABASE_URL: ${{ secrets.TURSO_DATABASE_URL || 'file:local.db' }}
+          TURSO_AUTH_TOKEN: ${{ secrets.TURSO_AUTH_TOKEN || '' }}
+
+      - name: Verify no 'as any' in source
+        run: |
+          if grep -r 'as any' apps/scanner/src/; then
+            echo "::error::Found 'as any' type casts in source code"
+            exit 1
+          fi
