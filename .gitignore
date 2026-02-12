@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.next/
+out/
+
+# Cache
+.turbo/
+.cache/
+*.tsbuildinfo
+
+# Environment (direnv)
+.envrc
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Coverage
+coverage/
+
+# Installed skills (local testing data)
+.agents/
+skills/
+
+# Claude / Agent config (local-only files)
+.agent/
+**/settings.local.json
+.cursor/
+
+# Local databases
+*.db
+*.db-journal
+*.sqlite
+
+# Playwright MCP (local session logs)
+.playwright-mcp/
+docs/

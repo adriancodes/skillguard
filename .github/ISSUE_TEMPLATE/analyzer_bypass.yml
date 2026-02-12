@@ -1,0 +1,43 @@
+name: Analyzer Bypass
+description: Report a SKILL.md pattern that evades detection
+labels: [security, analyzer-bypass]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Found a malicious SKILL.md pattern that SkillGuard doesn't detect?
+
+        **If this is a critical bypass that could be actively exploited, please report it privately via [SECURITY.md](https://github.com/adriancodes/skillguard/blob/main/SECURITY.md) instead.**
+
+        For general detection improvements, this form is fine.
+
+  - type: textarea
+    id: pattern
+    attributes:
+      label: Undetected Pattern
+      description: The SKILL.md content or pattern that is not being flagged.
+      render: markdown
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Detection
+      description: Which analyzer(s) should have caught this, and at what severity?
+    validations:
+      required: true
+
+  - type: textarea
+    id: attack
+    attributes:
+      label: Attack Vector
+      description: What could a malicious skill do with this pattern?
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: SkillGuard Version
+      placeholder: "1.0.0"

@@ -1,0 +1,13 @@
+{
+  "name": "skillguard",
+  "version": "1.0.0",
+  "description": "Security scanner for AI agent skills — auto-scans on install and provides on-demand scanning",
+  "author": {
+    "name": "Adrian Liechti",
+    "url": "https://github.com/adriancodes"
+  },
+  "homepage": "https://github.com/adriancodes/skillguard",
+  "repository": "https://github.com/adriancodes/skillguard",
+  "license": "AGPL-3.0-only",
+  "keywords": ["security", "scanner", "skills", "prompt-injection", "supply-chain"]
+}
