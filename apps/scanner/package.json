@@ -1,6 +1,6 @@
 {
   "name": "@adriancodes/skillguard",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Security scanner for AI agent skills — detects prompt injection, hidden code execution, and supply chain attacks in SKILL.md files",
   "type": "module",
   "bin": {
